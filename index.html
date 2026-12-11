@@ -4,123 +4,199 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>每日必做清單 ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-gradient-start: #fdf8f5;
-            --bg-gradient-end: #f6efe9;
-            --card-bg: rgba(255, 255, 255, 0.94);
-            --section-bg: #fcfaf8;
-            --border-soft: #efe6df;
-            --accent-rose: #d9828b;
-            --accent-rose-light: #faeef0;
-            --accent-sage: #7fa38e;
-            --text-primary: #4a3f3b;
-            --text-secondary: #8c7b75;
-            --text-muted: #b5a6a0;
-            --shadow-soft: 0 12px 32px rgba(138, 108, 96, 0.08);
+            --bg-base: #faf3ee;
+            --card-surface: rgba(255, 255, 255, 0.86);
+            --card-inner: rgba(255, 252, 250, 0.92);
+            --border-glass: rgba(255, 255, 255, 0.9);
+            --border-line: rgba(226, 206, 196, 0.55);
+            
+            --rose-primary: #d47a84;
+            --rose-deep: #b85d68;
+            --rose-soft: #f9eaec;
+            --rose-glow: rgba(212, 122, 132, 0.28);
+            
+            --sage-primary: #729b84;
+            --sage-soft: #eaf3ee;
+            
+            --ink-dark: #3f3431;
+            --ink-medium: #7d6b66;
+            --ink-light: #b3a29c;
+            
+            --shadow-ambient: 0 24px 60px rgba(130, 96, 84, 0.10), 0 4px 16px rgba(130, 96, 84, 0.04);
+            --shadow-item: 0 2px 8px rgba(130, 96, 84, 0.03);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background: linear-gradient(145deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
-            color: var(--text-primary);
+            background-color: var(--bg-base);
+            color: var(--ink-dark);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 24px 16px 48px;
+            padding: 28px 16px 56px;
+            position: relative;
+            overflow-x: hidden;
         }
 
+        /* 氛圍感柔光背景光暈 */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .orb-1 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, #f7d6db 0%, rgba(247, 214, 219, 0) 70%);
+            top: -80px;
+            left: -60px;
+        }
+
+        .orb-2 {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, #f5e2cf 0%, rgba(245, 226, 207, 0) 70%);
+            bottom: -100px;
+            right: -80px;
+        }
+
+        .orb-3 {
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, #e2ede6 0%, rgba(226, 237, 230, 0) 70%);
+            top: 42%;
+            left: 55%;
+        }
+
+        /* 主容器：高質感玻璃擬態卡片 */
         .app-container {
+            position: relative;
+            z-index: 1;
             width: 100%;
-            max-width: 460px;
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            border-radius: 28px;
-            box-shadow: var(--shadow-soft);
-            padding: 32px 24px 28px;
-            backdrop-filter: blur(12px);
+            max-width: 468px;
+            background: var(--card-surface);
+            border: 1.5px solid var(--border-glass);
+            border-radius: 34px;
+            box-shadow: var(--shadow-ambient);
+            padding: 36px 26px 32px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
         }
 
         /* 頂部標題區塊 */
         .header {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 26px;
         }
 
         .subtitle-en {
-            font-size: 0.72rem;
-            letter-spacing: 0.22em;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 0.88rem;
+            letter-spacing: 0.26em;
             text-transform: uppercase;
-            color: var(--accent-rose);
+            color: var(--rose-primary);
             font-weight: 700;
             margin-bottom: 6px;
         }
 
         .main-title {
-            font-size: 1.65rem;
+            font-size: 1.75rem;
             font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: 0.04em;
+            color: var(--ink-dark);
+            letter-spacing: 0.06em;
             margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .heart-icon {
+            color: var(--rose-primary);
+            font-size: 1.35rem;
+            display: inline-block;
+            animation: gentlePulse 2.8s infinite ease-in-out;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
         }
 
         .encourage-quote {
             font-size: 0.88rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            margin-bottom: 12px;
+            color: var(--ink-medium);
+            line-height: 1.55;
+            margin-bottom: 14px;
         }
 
         .date-pill {
-            display: inline-block;
-            background-color: var(--accent-rose-light);
-            color: var(--accent-rose);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #fff5f6 0%, #faeaec 100%);
+            border: 1px solid rgba(212, 122, 132, 0.22);
+            color: var(--rose-deep);
             font-size: 0.8rem;
             font-weight: 600;
-            padding: 5px 14px;
+            padding: 6px 16px;
             border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(212, 122, 132, 0.08);
         }
 
         /* 進度總覽卡片 */
         .progress-card {
-            background: linear-gradient(135deg, #fffdfb 0%, #f9f3ef 100%);
-            border: 1px solid var(--border-soft);
-            border-radius: 20px;
-            padding: 18px 20px;
-            margin-bottom: 24px;
+            background: linear-gradient(145deg, #ffffff 0%, #fcf6f2 100%);
+            border: 1px solid var(--border-line);
+            border-radius: 24px;
+            padding: 20px 22px;
+            margin-bottom: 26px;
+            box-shadow: 0 8px 24px rgba(145, 112, 99, 0.05);
+            position: relative;
+            overflow: hidden;
         }
 
         .progress-top {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 6px;
+            align-items: center;
+            margin-bottom: 12px;
         }
 
         .progress-label-group {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 3px;
         }
 
         .progress-tag {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            font-weight: 600;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--rose-primary);
+            font-weight: 700;
         }
 
         .progress-title {
-            font-size: 0.98rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--ink-dark);
         }
 
         .progress-stats {
@@ -128,72 +204,94 @@
         }
 
         .progress-percent {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--accent-rose);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--rose-primary);
             display: block;
-            line-height: 1.1;
+            line-height: 1;
+            margin-bottom: 2px;
         }
 
         .progress-count {
             font-size: 0.78rem;
-            color: var(--text-secondary);
+            color: var(--ink-medium);
             font-weight: 500;
         }
 
         .progress-track {
             width: 100%;
             height: 10px;
-            background-color: #efe7e1;
+            background-color: #f1e7e1;
             border-radius: 999px;
             overflow: hidden;
-            margin-top: 10px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
         }
 
         .progress-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #e5a0a7 0%, #d9828b 100%);
+            background: linear-gradient(90deg, #eba8af 0%, #d47a84 100%);
             border-radius: 999px;
-            transition: width 0.3s ease, background 0.3s ease;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+            position: relative;
         }
 
         .progress-fill.all-done {
-            background: linear-gradient(90deg, #98bca6 0%, #7fa38e 100%);
+            background: linear-gradient(90deg, #98bfa8 0%, #729b84 100%);
         }
 
         .celebrate-msg {
             display: none;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed var(--border-soft);
+            margin-top: 12px;
+            padding: 8px 12px;
+            background-color: var(--sage-soft);
+            border-radius: 12px;
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            color: var(--accent-sage);
+            color: var(--sage-primary);
+            animation: slideUp 0.35s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* 分類區塊 */
         .category-group {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .category-header {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.92rem;
+            gap: 8px;
+            font-size: 0.9rem;
             font-weight: 700;
-            color: var(--text-secondary);
+            color: var(--ink-medium);
             margin-bottom: 10px;
             padding-left: 4px;
         }
 
+        .category-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 9px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-line);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
         .task-list {
-            background-color: var(--section-bg);
-            border: 1px solid var(--border-soft);
-            border-radius: 18px;
-            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
         }
 
         .native-check {
@@ -204,29 +302,39 @@
             pointer-events: none;
         }
 
+        /* 獨立微立體任務膠囊卡片 */
         .task-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border-soft);
-            transition: background-color 0.2s ease;
+            background-color: var(--card-inner);
+            border: 1px solid var(--border-line);
+            border-radius: 18px;
+            padding: 13px 16px;
+            box-shadow: var(--shadow-item);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
             gap: 10px;
             position: relative;
         }
 
-        .task-row:last-child {
-            border-bottom: none;
+        .task-row:hover {
+            transform: translateY(-1.5px);
+            background-color: #ffffff;
+            border-color: rgba(212, 122, 132, 0.45);
+            box-shadow: 0 6px 16px rgba(145, 112, 99, 0.07);
         }
 
-        .task-row:hover {
-            background-color: #f7f1ec;
+        .task-row.is-checked {
+            background-color: rgba(250, 244, 241, 0.72);
+            border-color: rgba(226, 206, 196, 0.45);
+            box-shadow: none;
+            transform: none;
         }
 
         .task-label {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 13px;
             flex: 1;
             min-width: 0;
             cursor: pointer;
@@ -237,19 +345,20 @@
             width: 24px;
             height: 24px;
             border-radius: 50%;
-            border: 2px solid #d5c7be;
+            border: 2px solid #d8c8bf;
             background-color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: all 0.2s ease;
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .native-check:checked + .check-circle {
-            background-color: var(--accent-rose);
-            border-color: var(--accent-rose);
-            transform: scale(1.05);
+            background: linear-gradient(135deg, #e3919a 0%, #d47a84 100%);
+            border-color: transparent;
+            transform: scale(1.08);
+            box-shadow: 0 3px 10px var(--rose-glow);
         }
 
         .native-check:checked + .check-circle::after {
@@ -260,49 +369,51 @@
         }
 
         .task-title {
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 500;
-            color: var(--text-primary);
-            transition: color 0.2s ease;
+            color: var(--ink-dark);
+            transition: color 0.25s ease;
         }
 
         .native-check:checked ~ .task-title {
-            color: var(--text-muted);
+            color: var(--ink-light);
             text-decoration: line-through;
         }
 
-        /* 嵌入式自填數值控制 */
+        /* 精緻嵌入式數值框 */
         .metric-box {
             display: flex;
             align-items: center;
-            gap: 6px;
-            background-color: #ffffff;
-            border: 1px solid #e6dbd3;
+            gap: 5px;
+            background-color: #faf5f2;
+            border: 1px solid #e6d7cf;
             border-radius: 12px;
             padding: 5px 10px;
             flex-shrink: 0;
             position: relative;
             z-index: 2;
+            transition: all 0.2s ease;
         }
 
         .metric-box:focus-within {
-            border-color: var(--accent-rose);
-            box-shadow: 0 0 0 2px var(--accent-rose-light);
+            background-color: #ffffff;
+            border-color: var(--rose-primary);
+            box-shadow: 0 0 0 3px var(--rose-soft);
         }
 
         .metric-input {
-            width: 64px;
+            width: 58px;
             border: none;
             outline: none;
             font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-primary);
+            font-weight: 700;
+            color: var(--rose-deep);
             text-align: right;
             background: transparent;
         }
 
         .metric-input::placeholder {
-            color: #cbbcb4;
+            color: #c8b8b0;
             font-weight: 400;
         }
 
@@ -316,8 +427,8 @@
         }
 
         .metric-unit {
-            font-size: 0.76rem;
-            color: var(--text-secondary);
+            font-size: 0.74rem;
+            color: var(--ink-medium);
             white-space: nowrap;
         }
 
@@ -325,80 +436,79 @@
         .action-buttons {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 24px;
-            margin-bottom: 18px;
+            gap: 12px;
+            margin-top: 28px;
+            margin-bottom: 22px;
         }
 
         .btn {
             border: none;
-            border-radius: 14px;
-            padding: 12px 14px;
+            border-radius: 16px;
+            padding: 13px 16px;
             font-size: 0.9rem;
             font-weight: 600;
+            letter-spacing: 0.03em;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.22s ease;
             text-align: center;
         }
 
         .btn-complete-all {
-            background-color: var(--accent-rose);
+            background: linear-gradient(135deg, #df8993 0%, #c96e79 100%);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(217, 130, 139, 0.25);
+            box-shadow: 0 6px 18px rgba(212, 122, 132, 0.3);
+        }
+
+        .btn-complete-all:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(212, 122, 132, 0.38);
         }
 
         .btn-complete-all:active,
         .btn-reset:active {
-            transform: scale(0.98);
+            transform: scale(0.97);
         }
 
         .btn-reset {
-            background-color: #f3ebe5;
-            color: var(--text-secondary);
+            background-color: #f3eae4;
+            color: var(--ink-medium);
+            border: 1px solid rgba(216, 200, 191, 0.5);
+        }
+
+        .btn-reset:hover {
+            background-color: #ebe0d8;
+            color: var(--ink-dark);
         }
 
         /* 底部說明 */
         .footer-note {
             text-align: center;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            line-height: 1.6;
+            font-size: 0.76rem;
+            color: var(--ink-light);
+            line-height: 1.65;
         }
 
         .footer-note strong {
             display: block;
-            color: var(--text-secondary);
+            color: var(--ink-medium);
             font-weight: 600;
-            margin-top: 4px;
-            font-size: 0.84rem;
-        }
-
-        /* 預覽環境提示（僅在偵測到限制時顯示） */
-        .env-hint {
-            display: none;
-            background-color: #fff6ed;
-            border: 1px solid #f0dcc8;
-            color: #9c6b3b;
-            font-size: 0.78rem;
-            padding: 10px 14px;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            line-height: 1.5;
-            text-align: center;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
         }
     </style>
 </head>
 <body>
 
-<div class="app-container">
-    <div class="env-hint" id="envHint">
-        💡 目前處於「檔案預覽模式」，部分動作可能受限；建議點選右上角「用瀏覽器開啟（Chrome / Safari）」以啟用完整自動計分與儲存功能。
-    </div>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
 
+<div class="app-container">
     <!-- 頂部療癒標題 -->
     <header class="header">
         <div class="subtitle-en">A LITTLE BETTER EVERY DAY</div>
-        <h1 class="main-title">每日必做清單 ♡</h1>
+        <h1 class="main-title">每日必做清單 <span class="heart-icon">♡</span></h1>
         <p class="encourage-quote">不用追求完美，每天完成一點點就很好。</p>
         <div class="date-pill" id="dateDisplay">今天</div>
     </header>
@@ -425,7 +535,10 @@
 
     <!-- 🌤 早晨 -->
     <section class="category-group">
-        <div class="category-header">🌤 早晨</div>
+        <div class="category-header">
+            <span class="category-badge">🌤</span>
+            <span>早晨</span>
+        </div>
         <div class="task-list">
             <div class="task-row">
                 <label class="task-label">
@@ -446,7 +559,10 @@
 
     <!-- 💧 健康與飲食 -->
     <section class="category-group">
-        <div class="category-header">💧 健康與飲食</div>
+        <div class="category-header">
+            <span class="category-badge">💧</span>
+            <span>健康與飲食</span>
+        </div>
         <div class="task-list">
             <div class="task-row">
                 <label class="task-label">
@@ -478,7 +594,10 @@
 
     <!-- 📚 自我成長 -->
     <section class="category-group">
-        <div class="category-header">📚 自我成長</div>
+        <div class="category-header">
+            <span class="category-badge">📚</span>
+            <span>自我成長</span>
+        </div>
         <div class="task-list">
             <div class="task-row">
                 <label class="task-label">
@@ -499,7 +618,10 @@
 
     <!-- 🏃 活動與生活 -->
     <section class="category-group">
-        <div class="category-header">🏃 活動與生活</div>
+        <div class="category-header">
+            <span class="category-badge">🏃</span>
+            <span>活動與生活</span>
+        </div>
         <div class="task-list">
             <div class="task-row">
                 <label class="task-label">
@@ -531,7 +653,10 @@
 
     <!-- 🌙 睡前 -->
     <section class="category-group">
-        <div class="category-header">🌙 睡前</div>
+        <div class="category-header">
+            <span class="category-badge">🌙</span>
+            <span>睡前</span>
+        </div>
         <div class="task-list">
             <div class="task-row">
                 <label class="task-label">
@@ -565,7 +690,7 @@
 
 <script>
 (function() {
-    var STORAGE_PREFIX = "gentle_daily_checklist_v6_";
+    var STORAGE_PREFIX = "gentle_daily_checklist_v7_";
 
     function getTodayKey() {
         var now = new Date();
@@ -612,11 +737,7 @@
     }
 
     function loadState() {
-        if (!checkStorageAvailable()) {
-            var hint = document.getElementById("envHint");
-            if (hint) hint.style.display = "block";
-            return;
-        }
+        if (!checkStorageAvailable()) return;
         try {
             var raw = window.localStorage.getItem(getTodayKey());
             if (!raw) return;
@@ -642,8 +763,12 @@
         var total = boxes.length;
         var doneCount = 0;
         for (var i = 0; i < total; i++) {
+            var row = boxes[i].closest(".task-row");
             if (boxes[i].checked) {
                 doneCount++;
+                if (row) row.classList.add("is-checked");
+            } else {
+                if (row) row.classList.remove("is-checked");
             }
         }
         var percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
@@ -692,7 +817,6 @@
         saveState();
     }
 
-    // 1. 使用事件委派監聽所有 checkbox 變化（相容所有手機與桌面瀏覽器）
     document.addEventListener("change", function(e) {
         if (e.target && e.target.classList && e.target.classList.contains("native-check")) {
             updateProgress();
@@ -700,7 +824,6 @@
         }
     });
 
-    // 2. 監聽喝水與步數輸入
     var waterInput = document.getElementById("waterInput");
     if (waterInput) {
         waterInput.addEventListener("input", function() {
@@ -727,7 +850,6 @@
         });
     }
 
-    // 3. 綁定全部完成與重設按鈕（使用 addEventListener，不被嚴格 CSP 阻擋）
     var completeBtn = document.getElementById("completeAllBtn");
     if (completeBtn) {
         completeBtn.addEventListener("click", handleCompleteAll);
@@ -738,7 +860,6 @@
         resetBtn.addEventListener("click", handleResetAll);
     }
 
-    // 初始化執行
     renderDate();
     loadState();
     updateProgress();
