@@ -103,7 +103,7 @@
         /* 頂部標題區塊 */
         .header {
             text-align: center;
-            margin-bottom: 26px;
+            margin-bottom: 22px;
         }
 
         .subtitle-en {
@@ -144,21 +144,133 @@
             font-size: 0.88rem;
             color: var(--ink-medium);
             line-height: 1.55;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
-        .date-pill {
+        /* 日期導覽膠囊列 */
+        .date-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #fff6f7 0%, #faeaec 100%);
+            border: 1px solid rgba(212, 122, 132, 0.24);
+            border-radius: 999px;
+            padding: 4px 8px;
+            box-shadow: 0 3px 10px rgba(212, 122, 132, 0.08);
+        }
+
+        .nav-arrow-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.85);
+            color: var(--rose-deep);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .nav-arrow-btn:hover {
+            background-color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .nav-arrow-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .date-picker-trigger {
+            position: relative;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: linear-gradient(135deg, #fff5f6 0%, #faeaec 100%);
-            border: 1px solid rgba(212, 122, 132, 0.22);
+            padding: 3px 8px;
+            cursor: pointer;
             color: var(--rose-deep);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            padding: 6px 16px;
+        }
+
+        .hidden-date-input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .back-today-btn {
+            display: none;
+            margin-top: 8px;
+            background: none;
+            border: 1px dashed rgba(212, 122, 132, 0.45);
+            color: var(--rose-deep);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 12px;
             border-radius: 999px;
-            box-shadow: 0 2px 8px rgba(212, 122, 132, 0.08);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .back-today-btn:hover {
+            background-color: var(--rose-soft);
+        }
+
+        /* 頂部分頁切換膠囊 (今日任務 / 歷史紀錄) */
+        .view-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: #f3eae4;
+            padding: 4px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(216, 200, 191, 0.45);
+        }
+
+        .view-tab-btn {
+            border: none;
+            background: transparent;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--ink-medium);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .view-tab-btn.active {
+            background-color: #ffffff;
+            color: var(--rose-deep);
+            box-shadow: 0 3px 10px rgba(130, 96, 84, 0.08);
+        }
+
+        /* 歷史日期狀態提示橫幅 */
+        .history-banner {
+            display: none;
+            background-color: #fff8f0;
+            border: 1px solid #eedbc7;
+            color: #9a6c42;
+            font-size: 0.78rem;
+            padding: 8px 14px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-weight: 500;
         }
 
         /* 進度總覽卡片 */
@@ -167,7 +279,7 @@
             border: 1px solid var(--border-line);
             border-radius: 24px;
             padding: 20px 22px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
             box-shadow: 0 8px 24px rgba(145, 112, 99, 0.05);
             position: relative;
             overflow: hidden;
@@ -480,6 +592,249 @@
             color: var(--ink-dark);
         }
 
+        /* ================= 歷史月曆總覽視圖 ================= */
+        .history-panel {
+            display: none;
+        }
+
+        .calendar-card {
+            background: linear-gradient(145deg, #ffffff 0%, #fcf6f2 100%);
+            border: 1px solid var(--border-line);
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(145, 112, 99, 0.05);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 0 4px;
+        }
+
+        .calendar-month-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            letter-spacing: 0.04em;
+        }
+
+        .cal-nav-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--border-line);
+            background-color: #ffffff;
+            color: var(--ink-medium);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cal-nav-btn:hover {
+            border-color: var(--rose-primary);
+            color: var(--rose-deep);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--ink-light);
+            margin-bottom: 8px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .cal-day {
+            aspect-ratio: 1 / 1.15;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            background-color: rgba(255, 255, 255, 0.65);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 2px;
+        }
+
+        .cal-day.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .cal-day:not(.empty):hover {
+            border-color: var(--rose-primary);
+            background-color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .cal-day.is-today {
+            border: 1.5px solid var(--rose-primary);
+        }
+
+        .cal-day.is-selected {
+            box-shadow: 0 0 0 2px var(--ink-dark);
+        }
+
+        .cal-day-num {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            line-height: 1.2;
+        }
+
+        .cal-day-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-top: 2px;
+            color: var(--ink-light);
+        }
+
+        /* 完成度色彩階梯 */
+        .cal-day.level-low {
+            background-color: #fdf0f1;
+        }
+        .cal-day.level-low .cal-day-badge {
+            color: var(--rose-primary);
+        }
+
+        .cal-day.level-mid {
+            background-color: #f9dce0;
+        }
+        .cal-day.level-mid .cal-day-badge {
+            color: var(--rose-deep);
+        }
+
+        .cal-day.level-full {
+            background-color: var(--sage-soft);
+            border-color: rgba(114, 155, 132, 0.35);
+        }
+        .cal-day.level-full .cal-day-num,
+        .cal-day.level-full .cal-day-badge {
+            color: var(--sage-primary);
+        }
+
+        .calendar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-line);
+            font-size: 0.74rem;
+            color: var(--ink-medium);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+        }
+
+        /* 單日詳情預覽卡 */
+        .day-detail-card {
+            background-color: var(--card-inner);
+            border: 1px solid var(--border-line);
+            border-radius: 22px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .detail-date-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+        }
+
+        .detail-edit-btn {
+            background-color: var(--rose-soft);
+            color: var(--rose-deep);
+            border: none;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .detail-edit-btn:hover {
+            background-color: var(--rose-primary);
+            color: #ffffff;
+        }
+
+        .detail-metrics {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .detail-metric-pill {
+            flex: 1;
+            background-color: #ffffff;
+            border: 1px solid var(--border-line);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            color: var(--ink-medium);
+        }
+
+        .detail-metric-pill strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--ink-dark);
+            margin-top: 2px;
+        }
+
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .detail-tag {
+            font-size: 0.76rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        .detail-tag.done {
+            background-color: var(--sage-soft);
+            color: var(--sage-primary);
+        }
+
+        .detail-tag.undone {
+            background-color: #f4ece7;
+            color: var(--ink-light);
+        }
+
         /* 底部說明 */
         .footer-note {
             text-align: center;
@@ -510,175 +865,240 @@
         <div class="subtitle-en">A LITTLE BETTER EVERY DAY</div>
         <h1 class="main-title">每日必做清單 <span class="heart-icon">♡</span></h1>
         <p class="encourage-quote">不用追求完美，每天完成一點點就很好。</p>
-        <div class="date-pill" id="dateDisplay">今天</div>
+        
+        <!-- 日期切換膠囊 -->
+        <div>
+            <div class="date-nav">
+                <button type="button" class="nav-arrow-btn" id="prevDayBtn" title="前一天">‹</button>
+                <label class="date-picker-trigger" title="點擊選擇日期">
+                    <span id="dateDisplay">今天</span>
+                    <span style="font-size:0.75rem;">▾</span>
+                    <input type="date" id="datePickerInput" class="hidden-date-input">
+                </label>
+                <button type="button" class="nav-arrow-btn" id="nextDayBtn" title="後一天">›</button>
+            </div>
+        </div>
+        <button type="button" class="back-today-btn" id="backTodayBtn">回到今天</button>
     </header>
 
-    <!-- 進度總覽卡片 -->
-    <section class="progress-card">
-        <div class="progress-top">
-            <div class="progress-label-group">
-                <span class="progress-tag">今天的任務</span>
-                <span class="progress-title">今日完成進度</span>
-            </div>
-            <div class="progress-stats">
-                <span class="progress-percent" id="progressPercent">0%</span>
-                <span class="progress-count" id="progressCount">完成 0 / 12 項</span>
-            </div>
-        </div>
-        <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="celebrate-msg" id="celebrateMsg">
-            ✨ 太棒了！今天的 12 項小目標全部達成了！
-        </div>
-    </section>
+    <!-- 視圖分頁切換 -->
+    <div class="view-tabs">
+        <button type="button" class="view-tab-btn active" id="tabTasksBtn">✨ 當日任務清單</button>
+        <button type="button" class="view-tab-btn" id="tabHistoryBtn">📅 每日勾選紀錄</button>
+    </div>
 
-    <!-- 🌤 早晨 -->
-    <section class="category-group">
-        <div class="category-header">
-            <span class="category-badge">🌤</span>
-            <span>早晨</span>
+    <!-- ================= 視圖 1：當日任務清單 ================= -->
+    <div id="tasksPanel">
+        <div class="history-banner" id="historyBanner">
+            🕰 你正在檢視過去的日期紀錄，任何修改都會自動儲存在該日期中。
         </div>
-        <div class="task-list">
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="morning_skincare">
-                    <span class="check-circle"></span>
-                    <span class="task-title">早上保養</span>
-                </label>
-            </div>
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="morning_meds">
-                    <span class="check-circle"></span>
-                    <span class="task-title">早上的藥</span>
-                </label>
-            </div>
-        </div>
-    </section>
 
-    <!-- 💧 健康與飲食 -->
-    <section class="category-group">
-        <div class="category-header">
-            <span class="category-badge">💧</span>
-            <span>健康與飲食</span>
-        </div>
-        <div class="task-list">
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" id="chk_drink_water" data-id="drink_water">
-                    <span class="check-circle"></span>
-                    <span class="task-title">喝水</span>
-                </label>
-                <div class="metric-box">
-                    <input type="number" id="waterInput" class="metric-input" placeholder="0" min="0" inputmode="numeric">
-                    <span class="metric-unit">ml（自行記錄）</span>
+        <!-- 進度總覽卡片 -->
+        <section class="progress-card">
+            <div class="progress-top">
+                <div class="progress-label-group">
+                    <span class="progress-tag" id="progressTag">今天的任務</span>
+                    <span class="progress-title" id="progressTitle">今日完成進度</span>
+                </div>
+                <div class="progress-stats">
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                    <span class="progress-count" id="progressCount">完成 0 / 12 項</span>
                 </div>
             </div>
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="supplements">
-                    <span class="check-circle"></span>
-                    <span class="task-title">保健食品</span>
-                </label>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
             </div>
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="three_meals">
-                    <span class="check-circle"></span>
-                    <span class="task-title">三餐</span>
-                </label>
+            <div class="celebrate-msg" id="celebrateMsg">
+                ✨ 太棒了！這一天的 12 項小目標全部達成了！
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 📚 自我成長 -->
-    <section class="category-group">
-        <div class="category-header">
-            <span class="category-badge">📚</span>
-            <span>自我成長</span>
-        </div>
-        <div class="task-list">
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="reading">
-                    <span class="check-circle"></span>
-                    <span class="task-title">閱讀</span>
-                </label>
+        <!-- 🌤 早晨 -->
+        <section class="category-group">
+            <div class="category-header">
+                <span class="category-badge">🌤</span>
+                <span>早晨</span>
             </div>
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="english">
-                    <span class="check-circle"></span>
-                    <span class="task-title">背英文</span>
-                </label>
-            </div>
-        </div>
-    </section>
-
-    <!-- 🏃 活動與生活 -->
-    <section class="category-group">
-        <div class="category-header">
-            <span class="category-badge">🏃</span>
-            <span>活動與生活</span>
-        </div>
-        <div class="task-list">
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" id="chk_walk_10k" data-id="walk_10k">
-                    <span class="check-circle"></span>
-                    <span class="task-title">走一萬步</span>
-                </label>
-                <div class="metric-box">
-                    <input type="number" id="stepsInput" class="metric-input" placeholder="0" min="0" inputmode="numeric">
-                    <span class="metric-unit">步（目標 10,000）</span>
+            <div class="task-list">
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="morning_skincare">
+                        <span class="check-circle"></span>
+                        <span class="task-title">早上保養</span>
+                    </label>
+                </div>
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="morning_meds">
+                        <span class="check-circle"></span>
+                        <span class="task-title">早上的藥</span>
+                    </label>
                 </div>
             </div>
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="weight_training">
-                    <span class="check-circle"></span>
-                    <span class="task-title">重訓</span>
-                </label>
-            </div>
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="chores">
-                    <span class="check-circle"></span>
-                    <span class="task-title">做家事至少一件</span>
-                </label>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 🌙 睡前 -->
-    <section class="category-group">
-        <div class="category-header">
-            <span class="category-badge">🌙</span>
-            <span>睡前</span>
-        </div>
-        <div class="task-list">
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="night_skincare">
-                    <span class="check-circle"></span>
-                    <span class="task-title">睡前保養</span>
-                </label>
+        <!-- 💧 健康與飲食 -->
+        <section class="category-group">
+            <div class="category-header">
+                <span class="category-badge">💧</span>
+                <span>健康與飲食</span>
             </div>
-            <div class="task-row">
-                <label class="task-label">
-                    <input type="checkbox" class="native-check" data-id="night_meds">
-                    <span class="check-circle"></span>
-                    <span class="task-title">睡前的藥</span>
-                </label>
+            <div class="task-list">
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" id="chk_drink_water" data-id="drink_water">
+                        <span class="check-circle"></span>
+                        <span class="task-title">喝水</span>
+                    </label>
+                    <div class="metric-box">
+                        <input type="number" id="waterInput" class="metric-input" placeholder="0" min="0" inputmode="numeric">
+                        <span class="metric-unit">ml（自行記錄）</span>
+                    </div>
+                </div>
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="supplements">
+                        <span class="check-circle"></span>
+                        <span class="task-title">保健食品</span>
+                    </label>
+                </div>
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="three_meals">
+                        <span class="check-circle"></span>
+                        <span class="task-title">三餐</span>
+                    </label>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 底部操作按鈕 -->
-    <div class="action-buttons">
-        <button type="button" class="btn btn-complete-all" id="completeAllBtn">全部完成</button>
-        <button type="button" class="btn btn-reset" id="resetBtn">重設當日清單</button>
+        <!-- 📚 自我成長 -->
+        <section class="category-group">
+            <div class="category-header">
+                <span class="category-badge">📚</span>
+                <span>自我成長</span>
+            </div>
+            <div class="task-list">
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="reading">
+                        <span class="check-circle"></span>
+                        <span class="task-title">閱讀</span>
+                    </label>
+                </div>
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="english">
+                        <span class="check-circle"></span>
+                        <span class="task-title">背英文</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🏃 活動與生活 -->
+        <section class="category-group">
+            <div class="category-header">
+                <span class="category-badge">🏃</span>
+                <span>活動與生活</span>
+            </div>
+            <div class="task-list">
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" id="chk_walk_10k" data-id="walk_10k">
+                        <span class="check-circle"></span>
+                        <span class="task-title">走一萬步</span>
+                    </label>
+                    <div class="metric-box">
+                        <input type="number" id="stepsInput" class="metric-input" placeholder="0" min="0" inputmode="numeric">
+                        <span class="metric-unit">步（目標 10,000）</span>
+                    </div>
+                </div>
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="weight_training">
+                        <span class="check-circle"></span>
+                        <span class="task-title">重訓</span>
+                    </label>
+                </div>
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="chores">
+                        <span class="check-circle"></span>
+                        <span class="task-title">做家事至少一件</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🌙 睡前 -->
+        <section class="category-group">
+            <div class="category-header">
+                <span class="category-badge">🌙</span>
+                <span>睡前</span>
+            </div>
+            <div class="task-list">
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="night_skincare">
+                        <span class="check-circle"></span>
+                        <span class="task-title">睡前保養</span>
+                    </label>
+                </div>
+                <div class="task-row">
+                    <label class="task-label">
+                        <input type="checkbox" class="native-check" data-id="night_meds">
+                        <span class="check-circle"></span>
+                        <span class="task-title">睡前的藥</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部操作按鈕 -->
+        <div class="action-buttons">
+            <button type="button" class="btn btn-complete-all" id="completeAllBtn">全部完成</button>
+            <button type="button" class="btn btn-reset" id="resetBtn">重設當日清單</button>
+        </div>
+    </div>
+
+    <!-- ================= 視圖 2：每日勾選紀錄（月曆總覽） ================= -->
+    <div class="history-panel" id="historyPanel">
+        <div class="calendar-card">
+            <div class="calendar-header">
+                <button type="button" class="cal-nav-btn" id="prevMonthBtn">‹</button>
+                <div class="calendar-month-title" id="calMonthTitle">2026年 12月</div>
+                <button type="button" class="cal-nav-btn" id="nextMonthBtn">›</button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="calendar-legend">
+                <div class="legend-item"><span class="legend-dot" style="background:#fdf0f1;border:1px solid #f0d0d4;"></span>1~5項</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#f9dce0;"></span>6~11項</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#eaf3ee;border:1px solid #b8d3c3;"></span>12項全達成</div>
+            </div>
+        </div>
+
+        <!-- 點選日期後的單日明細卡片 -->
+        <div class="day-detail-card" id="dayDetailCard">
+            <div class="detail-header">
+                <div class="detail-date-text" id="detailDateText">2026年12月13日</div>
+                <button type="button" class="detail-edit-btn" id="detailEditBtn">開啟這天清單 ›</button>
+            </div>
+            <div class="detail-metrics">
+                <div class="detail-metric-pill">
+                    💧 喝水紀錄
+                    <strong id="detailWaterText">未記錄</strong>
+                </div>
+                <div class="detail-metric-pill">
+                    🏃 步數紀錄
+                    <strong id="detailStepsText">未記錄</strong>
+                </div>
+            </div>
+            <div class="detail-tags" id="detailTags"></div>
+        </div>
     </div>
 
     <!-- 溫柔結語 -->
@@ -690,181 +1110,4 @@
 
 <script>
 (function() {
-    var STORAGE_PREFIX = "gentle_daily_checklist_v7_";
-
-    function getTodayKey() {
-        var now = new Date();
-        var y = now.getFullYear();
-        var m = ("0" + (now.getMonth() + 1)).slice(-2);
-        var d = ("0" + now.getDate()).slice(-2);
-        return STORAGE_PREFIX + y + "-" + m + "-" + d;
-    }
-
-    function renderDate() {
-        var now = new Date();
-        var weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-        var dateStr = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日 " + weekdays[now.getDay()];
-        var el = document.getElementById("dateDisplay");
-        if (el) el.textContent = dateStr;
-    }
-
-    function checkStorageAvailable() {
-        try {
-            var testKey = "__test_storage__";
-            window.localStorage.setItem(testKey, "1");
-            window.localStorage.removeItem(testKey);
-            return true;
-        } catch (e) {
-            return false;
-        }
-    }
-
-    function saveState() {
-        if (!checkStorageAvailable()) return;
-        try {
-            var checks = {};
-            var boxes = document.querySelectorAll(".native-check");
-            for (var i = 0; i < boxes.length; i++) {
-                checks[boxes[i].getAttribute("data-id")] = boxes[i].checked;
-            }
-            var data = {
-                checked: checks,
-                water: document.getElementById("waterInput").value,
-                steps: document.getElementById("stepsInput").value
-            };
-            window.localStorage.setItem(getTodayKey(), JSON.stringify(data));
-        } catch (e) {}
-    }
-
-    function loadState() {
-        if (!checkStorageAvailable()) return;
-        try {
-            var raw = window.localStorage.getItem(getTodayKey());
-            if (!raw) return;
-            var data = JSON.parse(raw);
-            if (data.checked) {
-                var boxes = document.querySelectorAll(".native-check");
-                for (var i = 0; i < boxes.length; i++) {
-                    var id = boxes[i].getAttribute("data-id");
-                    boxes[i].checked = Boolean(data.checked[id]);
-                }
-            }
-            if (typeof data.water === "string") {
-                document.getElementById("waterInput").value = data.water;
-            }
-            if (typeof data.steps === "string") {
-                document.getElementById("stepsInput").value = data.steps;
-            }
-        } catch (e) {}
-    }
-
-    function updateProgress() {
-        var boxes = document.querySelectorAll(".native-check");
-        var total = boxes.length;
-        var doneCount = 0;
-        for (var i = 0; i < total; i++) {
-            var row = boxes[i].closest(".task-row");
-            if (boxes[i].checked) {
-                doneCount++;
-                if (row) row.classList.add("is-checked");
-            } else {
-                if (row) row.classList.remove("is-checked");
-            }
-        }
-        var percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-
-        var countEl = document.getElementById("progressCount");
-        var percentEl = document.getElementById("progressPercent");
-        var fillEl = document.getElementById("progressFill");
-        var celebrateEl = document.getElementById("celebrateMsg");
-
-        if (countEl) countEl.textContent = "完成 " + doneCount + " / " + total + " 項";
-        if (percentEl) percentEl.textContent = percent + "%";
-        if (fillEl) {
-            fillEl.style.width = percent + "%";
-            if (doneCount === total && total > 0) {
-                fillEl.classList.add("all-done");
-            } else {
-                fillEl.classList.remove("all-done");
-            }
-        }
-        if (celebrateEl) {
-            celebrateEl.style.display = (doneCount === total && total > 0) ? "block" : "none";
-        }
-    }
-
-    function handleCompleteAll(e) {
-        if (e) e.preventDefault();
-        var boxes = document.querySelectorAll(".native-check");
-        for (var i = 0; i < boxes.length; i++) {
-            boxes[i].checked = true;
-        }
-        updateProgress();
-        saveState();
-    }
-
-    function handleResetAll(e) {
-        if (e) e.preventDefault();
-        var boxes = document.querySelectorAll(".native-check");
-        for (var i = 0; i < boxes.length; i++) {
-            boxes[i].checked = false;
-        }
-        var wInput = document.getElementById("waterInput");
-        var sInput = document.getElementById("stepsInput");
-        if (wInput) wInput.value = "";
-        if (sInput) sInput.value = "";
-        updateProgress();
-        saveState();
-    }
-
-    document.addEventListener("change", function(e) {
-        if (e.target && e.target.classList && e.target.classList.contains("native-check")) {
-            updateProgress();
-            saveState();
-        }
-    });
-
-    var waterInput = document.getElementById("waterInput");
-    if (waterInput) {
-        waterInput.addEventListener("input", function() {
-            var num = parseInt(this.value, 10);
-            if (!isNaN(num) && num > 0) {
-                var chk = document.getElementById("chk_drink_water");
-                if (chk) chk.checked = true;
-            }
-            updateProgress();
-            saveState();
-        });
-    }
-
-    var stepsInput = document.getElementById("stepsInput");
-    if (stepsInput) {
-        stepsInput.addEventListener("input", function() {
-            var num = parseInt(this.value, 10);
-            if (!isNaN(num) && num >= 10000) {
-                var chk = document.getElementById("chk_walk_10k");
-                if (chk) chk.checked = true;
-            }
-            updateProgress();
-            saveState();
-        });
-    }
-
-    var completeBtn = document.getElementById("completeAllBtn");
-    if (completeBtn) {
-        completeBtn.addEventListener("click", handleCompleteAll);
-    }
-
-    var resetBtn = document.getElementById("resetBtn");
-    if (resetBtn) {
-        resetBtn.addEventListener("click", handleResetAll);
-    }
-
-    renderDate();
-    loadState();
-    updateProgress();
-})();
-</script>
-
-</body>
-</html>
+    var STORAGE_PREFIX = "gentle
